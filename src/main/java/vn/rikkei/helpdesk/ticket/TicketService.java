@@ -35,8 +35,10 @@ public class TicketService {
         if (page < 0 || size < 1 || size > 50) {
             throw new BadRequestException("page phải >= 0, size từ 1 đến 50");
         }
-        PageRequest p = PageRequest.of(page, size, Sort.by("createdAt").ascending().and(Sort.by("id").ascending()));
-        return PageResponse.from(ticketRepository.search(status, priority, p).map(TicketResponse::from));
+        String statusFilter = (status == null || status.isBlank()) ? null : status.trim();
+        String priorityFilter = (priority == null || priority.isBlank()) ? null : priority.trim();
+        PageRequest p = PageRequest.of(page, size, Sort.by("createdAt").descending().and(Sort.by("id").descending()));
+        return PageResponse.from(ticketRepository.search(statusFilter, priorityFilter, p).map(TicketResponse::from));
     }
 
     @Transactional(readOnly = true)
