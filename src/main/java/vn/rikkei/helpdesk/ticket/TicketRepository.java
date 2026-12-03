@@ -14,4 +14,10 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     Page<Ticket> search(@Param("status") String status, @Param("priority") String priority, Pageable pageable);
 
     List<Ticket> findByStatusIn(List<String> statuses);
+
+    @Query("select t.status, count(t) from Ticket t group by t.status")
+    List<Object[]> countGroupByStatus();
+
+    @Query("select t.priority, count(t) from Ticket t group by t.priority")
+    List<Object[]> countGroupByPriority();
 }
