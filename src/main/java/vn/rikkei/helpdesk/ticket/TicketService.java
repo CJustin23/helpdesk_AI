@@ -59,12 +59,12 @@ public class TicketService {
 
     public TicketResponse changeStatus(Long id, String moi) {
         Ticket t = tim(id);
-        if (!CHUYEN.get(t.getStatus()).contains(moi)) {
+        if (!CHUYEN.getOrDefault(t.getStatus(), List.of()).contains(moi)) {
             throw new BusinessException(HttpStatus.CONFLICT, "INVALID_TRANSITION",
                     "Không chuyển được từ " + t.getStatus() + " sang " + moi);
         }
         t.setStatus(moi);
-        if (moi.equals("CLOSED")) {
+        if (moi.equals("RESOLVED")) {
             t.setResolvedAt(LocalDateTime.now().withNano(0));
         }
         if (moi.equals("IN_PROGRESS")) {
